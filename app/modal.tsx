@@ -7,9 +7,18 @@ import { ThemedView } from '@/components/themed-view';
 export default function ModalScreen() {
   return (
     <ThemedView style={styles.container}>
-      <ThemedText type="title">This is a modal</ThemedText>
+      <ThemedText type="title" style={styles.title}>
+        This is folas app
+      </ThemedText>
+
+      <ThemedText style={styles.subtitle}>
+        You can dismiss this screen or go back to the home screen.
+      </ThemedText>
+
       <Link href="/" dismissTo style={styles.link}>
-        <ThemedText type="link">Go to home screen</ThemedText>
+        <ThemedText type="link" accessibilityRole="button">
+          Go to home screen
+        </ThemedText>
       </Link>
     </ThemedView>
   );
@@ -21,9 +30,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     padding: 20,
+    backgroundColor: '#fff',
+  },
+  title: {
+    marginBottom: 10,
+    textAlign: 'center',
+  },
+  subtitle: {
+    textAlign: 'center',
+    opacity: 0.7,
+    marginBottom: 20,
   },
   link: {
-    marginTop: 15,
-    paddingVertical: 15,
+    marginTop: 10,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderRadius: 8,
   },
 });
